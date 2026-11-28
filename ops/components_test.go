@@ -149,7 +149,13 @@ func TestComponentsLimits(t *testing.T) {
 			t.Errorf("%+v: %v", o, err)
 		}
 	}
-	if _, err := ConnectedComponents(nil, ComponentOptions{}); !errors.Is(err, ErrComponentOptions) {
+	// A width beyond int32 coordinates is refused even when MaxPixels allows
+	// it; the check precedes any read of Pix, so no memory is needed.
+	wide := &image.Gray{Rect: image.Rect(0, 0, 1<<30+1, 1)}
+	if _, err := ConnectedComponents(wide, ComponentOptions{MaxPixels: 1 << 40}); !errors.Is(err, ErrComponentLimit) {
+		t.Errorf("wide: %v", err)
+	}
+	if _, err := ConnectedComponents(nil,ComponentOptions{}); !errors.Is(err, ErrComponentOptions) {
 		t.Errorf("nil: %v", err)
 	}
 }

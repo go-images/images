@@ -116,9 +116,7 @@ func ConnectedComponents(mask *image.Gray, opt ComponentOptions) ([]Component, e
 	}
 	b := mask.Bounds()
 	w, h := b.Dx(), b.Dy()
-	if w <= 0 || h <= 0 {
-		return nil, nil
-	}
+	// An empty image has no row and no pixel: the loops below do nothing.
 	if int64(w)*int64(h) > int64(opt.MaxPixels) {
 		return nil, fmt.Errorf("%w: %dx%d pixels exceed %d", ErrComponentLimit, w, h, opt.MaxPixels)
 	}
@@ -208,9 +206,6 @@ func find(parent []int32, x int32) int32 {
 // that components come out in reading order of their first run.
 func union(parent []int32, a, b int32) {
 	ra, rb := find(parent, a), find(parent, b)
-	if ra == rb {
-		return
-	}
 	if ra < rb {
 		parent[rb] = ra
 	} else {
