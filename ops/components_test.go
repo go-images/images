@@ -155,7 +155,7 @@ func TestComponentsLimits(t *testing.T) {
 	if _, err := ConnectedComponents(wide, ComponentOptions{MaxPixels: 1 << 40}); !errors.Is(err, ErrComponentLimit) {
 		t.Errorf("wide: %v", err)
 	}
-	if _, err := ConnectedComponents(nil,ComponentOptions{}); !errors.Is(err, ErrComponentOptions) {
+	if _, err := ConnectedComponents(nil, ComponentOptions{}); !errors.Is(err, ErrComponentOptions) {
 		t.Errorf("nil: %v", err)
 	}
 }
