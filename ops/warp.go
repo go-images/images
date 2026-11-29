@@ -188,17 +188,15 @@ func RotateGray(src *image.Gray, angle float64, fill uint8) *image.Gray {
 	b := src.Bounds()
 	cols, rows := b.Dx(), b.Dy()
 	dst := image.NewGray(image.Rect(0, 0, cols, rows))
-	if cols == 0 || rows == 0 {
-		return dst
-	}
 	cx := float64(cols)/2 - 0.5
 	cy := float64(rows)/2 - 0.5
 	tform := Translation(-cx, -cy).Then(Rotation(angle * math.Pi / 180)).Then(Translation(cx, cy))
 	at := func(x, y int) float64 {
-		if x < 0 || x >= cols || y < 0 || y >= rows {
-			return float64(fill)
+		v := fill
+		if uint(x) < uint(cols) && uint(y) < uint(rows) {
+			v = src.Pix[y*src.Stride+x]
 		}
-		return float64(src.Pix[y*src.Stride+x])
+		return float64(v)
 	}
 	for oy := 0; oy < rows; oy++ {
 		out := dst.Pix[oy*dst.Stride : oy*dst.Stride+cols]
