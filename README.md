@@ -216,6 +216,10 @@ Geometry:
   plain flood fill on random masks and by a fuzz target. The input is untrusted:
   `MaxPixels`, `MaxRuns` (a checkerboard is the worst case) and `MaxComponents`
   are refused before the memory is allocated, with `images.ErrComponentLimit`.
+- `ops.RotateGray(g, angle, fill)` — `Rotate`'s geometry and bilinear sampling
+  on a `*image.Gray`, in one byte per pixel instead of eight (RGBA in, RGBA
+  out), with the outside filled by `fill`. With `fill` 0 it is channel 0 of
+  `Rotate`, byte for byte.
 - `images.Warp(img, inv, outW, outH, interp, mode, cval)` — general affine
   resampling, matching `skimage.transform.warp` (`clip=False`). `inv` is an
   `images.Affine` mapping output `(col,row)` to input `(col,row)` — the inverse
