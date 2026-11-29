@@ -210,7 +210,7 @@ Geometry:
   similarity straight, and at 0.895 tilted by 7°, it reads back at **0.968**
   once deskewed.
 - `images.ConnectedComponents(mask, opt)` — label the foreground (non-zero
-  pixels) of a `*image.Gray` and return each component's bounding box and area,
+  pixels) of a `*image.Gray` and return each component's bounding box, area and seed pixel (its first pixel in reading order, so a caller can flood-fill exactly that component),
   4- or 8-connected (8 by default, so a diagonal stroke is one stroke). Run-based
   union-find: memory follows the number of runs, not pixels. Checked against a
   plain flood fill on random masks and by a fuzz target. The input is untrusted:
